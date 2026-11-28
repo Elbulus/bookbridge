@@ -3,6 +3,8 @@
 from importlib import import_module
 from typing import Optional
 
+from src.version import APP_BUILD_LABEL
+
 _WEB_MODULE = None
 
 def _web_server():
@@ -243,4 +245,5 @@ def inject_global_vars():
         display_settings=lambda: web._display_settings_for(web.current_user()),
         match_queue_count=match_queue_count,
         current_user=web.current_user(),
+        app_build_label=APP_BUILD_LABEL,
     )
