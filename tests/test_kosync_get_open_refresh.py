@@ -186,6 +186,9 @@ class TestKosyncGetOpenRefresh(unittest.TestCase):
     @patch.dict(os.environ, {'KOSYNC_ENABLED': 'true'})
     def test_open_refresh_preserves_another_readers_pending_progress_sync(self):
         other_user = self.db.create_user('other-reader', 'other-password')
+        # This class shares web_server's database with later modules, which create
+        # their own 'other-reader'; leave no account behind.
+        self.addCleanup(self.db.delete_user, other_user.id)
         self.db.set_user_credentials(
             other_user.id, {'KOSYNC_USER': 'other-reader', 'KOSYNC_KEY': 'other-password'},
         )
