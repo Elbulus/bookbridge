@@ -238,7 +238,7 @@ class TestGrimmoryReadingWatch(unittest.TestCase):
         self.assertEqual(kwargs["ebook_source"], "BookLore")
         self.assertEqual(kwargs["ebook_source_id"], "5")
         client.move_between_shelves.assert_not_called()
-        db.save_pending_suggestion.assert_not_called()
+        db.save_watch_suggestion.assert_not_called()
 
     def test_a_weaker_match_is_a_suggestion(self):
         svc, _client, db, bms, _ss = _grimmory_service(
@@ -248,7 +248,7 @@ class TestGrimmoryReadingWatch(unittest.TestCase):
             stats = svc._process_reading_watch(user_id=None)
         self.assertEqual(stats["suggested"], 1)
         bms.create_audio_mapping_from_match.assert_not_called()
-        self.assertEqual(db.save_pending_suggestion.call_args.args[0].origin, "reading_watch")
+        self.assertEqual(db.save_watch_suggestion.call_args.args[0].origin, "reading_watch")
 
     def test_with_the_threshold_at_100_only_a_perfect_match_is_linked(self):
         """Threshold raised to 100 to keep near-misses in Suggestions."""
